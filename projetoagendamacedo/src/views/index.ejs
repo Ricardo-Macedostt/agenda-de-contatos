@@ -1,0 +1,77 @@
+<%- include('includes/head') %>
+<%- include('includes/nav') %>
+
+<div class="container my-4">
+  <div class="row justify-content-center">
+    <div class="col-lg-10">
+
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+          <h1 class="display-5 fw-bold mb-0"><i class="bi bi-book me-2"></i>Agenda</h1>
+          <p class="text-muted mb-0">Seus contatos estão abaixo</p>
+        </div>
+        <% if(user) { %>
+        <a href="/contato/index" class="btn btn-primary">
+          <i class="bi bi-person-plus-fill me-1"></i> Novo Contato
+        </a>
+        <% } %>
+      </div>
+
+      <%- include('includes/messages') %>
+
+      <% if(!user) { %>
+        <div class="text-center py-5">
+          <i class="bi bi-lock display-1 text-muted"></i>
+          <p class="lead mt-3">Faça login para ver sua agenda.</p>
+          <a href="/login/index" class="btn btn-primary btn-lg">
+            <i class="bi bi-box-arrow-in-right me-1"></i> Entrar / Cadastrar
+          </a>
+        </div>
+      <% } else if(contatos.length > 0) { %>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead class="table-dark">
+              <tr>
+                <th><i class="bi bi-person me-1"></i>Nome</th>
+                <th>Sobrenome</th>
+                <th><i class="bi bi-telephone me-1"></i>Telefone</th>
+                <th><i class="bi bi-envelope me-1"></i>E-mail</th>
+                <th class="text-center">Ações</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% contatos.forEach(contato => { %>
+              <tr>
+                <td><%= contato.nome %></td>
+                <td><%= contato.sobrenome %></td>
+                <td><%= contato.telefone || '—' %></td>
+                <td><%= contato.email || '—' %></td>
+                <td class="text-center">
+                  <a href="/contato/index/<%= contato._id %>" class="btn btn-sm btn-outline-secondary me-1">
+                    <i class="bi bi-pencil"></i> Editar
+                  </a>
+                  <a href="/contato/delete/<%= contato._id %>" class="btn btn-sm btn-outline-danger"
+                    onclick="return confirm('Deseja realmente excluir este contato?')">
+                    <i class="bi bi-trash"></i> Excluir
+                  </a>
+                </td>
+              </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      <% } else { %>
+        <div class="text-center py-5">
+          <i class="bi bi-person-x display-1 text-muted"></i>
+          <p class="lead mt-3">Nenhum contato na sua agenda ainda.</p>
+          <a href="/contato/index" class="btn btn-primary">
+            <i class="bi bi-person-plus-fill me-1"></i> Adicionar primeiro contato
+          </a>
+        </div>
+      <% } %>
+
+    </div>
+  </div>
+</div>
+
+<%- include('includes/footer') %>
